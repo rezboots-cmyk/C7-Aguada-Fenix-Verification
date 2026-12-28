@@ -66,6 +66,32 @@ correspondence with a fixed candidate altitude and fixed bearings; it is
 retrospective and does not establish a second architectural purpose or
 dating.
 
+## Amendment 003: interval stability across altitude assumptions
+
+Repeating the linear crossing calculation across the existing altitude
+scenarios gives:
+
+| Geometric altitude | 100.5507° crossing BCE | 101.0191° crossing BCE | Interval |
+|---:|---:|---:|---:|
+| -0.57° | 919.720 | 835.922 | 83.798 years |
+| 0° | 953.317 | 868.915 | 84.402 years |
+| +0.5° | 982.125 | 898.744 | 83.381 years |
+| +1° | 1011.470 | 928.226 | 83.244 years |
+| +2° | Outside dataset | 987.648 | Unresolved |
+
+The formula is:
+
+```text
+interval = crossings[0] - crossings[1]
+uranus_residual = 84.02 - interval
+```
+
+The crossing dates vary materially by altitude, while all resolved intervals
+remain close to 84 years. The +2° row is unresolved because the 100.5507°
+bearing does not cross within the 1050–700 BCE dataset. These are
+retrospective sensitivity checks, not evidence of a Uranus-specific
+architectural interval.
+
 ## 2026 comparison
 
 - -0.57 deg: azimuth 113.7081226 deg, residual 12.6891226 deg
