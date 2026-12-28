@@ -1,0 +1,7 @@
+claim,estimate,uncertainty,reference,residual,source,verdict
+annual CSV ancient and modern row count,1760,351 ancient epochs x 5 altitudes + 2026 x 5,1760,0,annual.csv,PASS
+Dschubba residual grid at -0.57 deg,180 within 0.5 deg,351 ancient samples,180,0,annual.csv,PASS
+Dschubba residual grid at +0.00 deg,179 within 0.5 deg,351 ancient samples,179,0,annual.csv,PASS
+Dschubba residual grid at +0.50 deg,180 within 0.5 deg,351 ancient samples,180,0,annual.csv,PASS
+Dschubba residual grid at +1.00 deg,178 within 0.5 deg,351 ancient samples,178,0,annual.csv,PASS
+Dschubba residual grid at +2.00 deg,152 within 0.5 deg,351 ancient samples,152,0,annual.csv,PASS
