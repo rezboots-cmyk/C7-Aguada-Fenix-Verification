@@ -175,7 +175,7 @@ def main() -> None:
         "",
         "## AF003-002 annual Dschubba verification",
         "",
-        "| Altitude | Ancient samples within 0.1/0.25/0.5 deg | Adjacent-year sign bracket | Nearest residual |",
+        "| Altitude | Ancient samples within 0.1/0.25/0.5 deg | Adjacent-year sign bracket (astronomical years) | Nearest residual (astronomical year) |",
         "|---:|---:|---|---|",
     ]
 
@@ -276,10 +276,20 @@ def main() -> None:
             "",
             "| BCE year | Modeled rising azimuth |",
             "|---:|---:|",
-            "| 920 BCE | 100.548954 deg |",
-            "| 836 BCE | 101.018716 deg |",
+        ]
+    )
+    comparison = [
+        next(row for row in ancient if row["year"] == 1 - year and row["altitude"] == -0.57)
+        for year in (920, 836)
+    ]
+    for row in comparison:
+        report_lines.append(f"| {1 - row['year']} BCE | {row['azimuth']:.6f} deg |")
+    elapsed_years = comparison[1]["year"] - comparison[0]["year"]
+    displacement = comparison[1]["azimuth"] - comparison[0]["azimuth"]
+    report_lines.extend(
+        [
             "",
-            "The two samples are 84 years apart and differ by 0.469762 degrees.",
+            f"The two samples are {elapsed_years} years apart and differ by {displacement:.6f} degrees.",
             "",
         ]
     )
@@ -308,7 +318,7 @@ def main() -> None:
             "## Control and verdict",
             "",
             "- The existing annual control reports Dschubba, HYG 78165, as the only crossing of 94 selected stars.",
-            "- It reports one star within 0.5 deg and a zero crossing bracket of astronomical 836 to 835.",
+            "- It reports one star within 0.5 deg and a zero crossing bracket of astronomical -835 to -834 (836 to 835 BCE).",
             "- 94-star and 351-year statistics are selection-dependent and do not establish intentional targeting.",
             "- The 130-day Dresden arithmetic is exact; no independent rule maps it to a bearing or epoch.",
             "- Terrain, observer position, refraction, canopy, stellar extinction and construction phase remain unresolved.",

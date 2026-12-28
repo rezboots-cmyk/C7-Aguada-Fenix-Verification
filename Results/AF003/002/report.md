@@ -18,7 +18,7 @@ These are pixel-space values, not georeferenced site bearings.
 
 ## AF003-002 annual Dschubba verification
 
-| Altitude | Ancient samples within 0.1/0.25/0.5 deg | Adjacent-year sign bracket | Nearest residual |
+| Altitude | Ancient samples within 0.1/0.25/0.5 deg | Adjacent-year sign bracket (astronomical years) | Nearest residual (astronomical year) |
 |---:|---:|---|---|
 | -0.57 deg | 36/90/180 | -835 to -834 (-0.0002840 to 0.0046281 deg) | -835: -0.0002840 deg |
 | +0.00 deg | 35/90/179 | -868 to -867 (-0.0003448 to 0.0048730 deg) | -868: -0.0003448 deg |
@@ -90,7 +90,7 @@ architectural interval.
 ## Control and verdict
 
 - The existing annual control reports Dschubba, HYG 78165, as the only crossing of 94 selected stars.
-- It reports one star within 0.5 deg and a zero crossing bracket of astronomical 836 to 835.
+- It reports one star within 0.5 deg and a zero crossing bracket of astronomical -835 to -834 (836 to 835 BCE).
 - 94-star and 351-year statistics are selection-dependent and do not establish intentional targeting.
 - The 130-day Dresden arithmetic is exact; no independent rule maps it to a bearing or epoch.
 - Terrain, observer position, refraction, canopy, stellar extinction and construction phase remain unresolved.
