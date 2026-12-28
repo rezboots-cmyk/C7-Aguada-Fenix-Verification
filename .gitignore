@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+/AF003/map.jpg
+/AF003/stars.csv
