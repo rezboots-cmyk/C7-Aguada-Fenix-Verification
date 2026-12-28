@@ -1,0 +1,26 @@
+metric,value,unit
+opposition_ut1,-000971-02-14T09:25:23.419 UT1,model UT1
+delta_t,24905.542,seconds
+heliocentric_distance,18.281352171,AU
+geocentric_distance_light_time,17.280587484,AU
+mean_absolute_planetographic_latitude,20.245575,degrees
+mallama_magnitude_light_time,5.370827807,V magnitude
+mallama_magnitude_geometric,5.370827776,V magnitude
+de441_magnitude_geometric,5.371263126,V magnitude
+de441_engine_geometric_direction_difference,0.009017514,degrees
+de441_engine_geocentric_distance_difference,0.001752511,AU
+uranus_rise_azimuth,75.238791,degrees from north
+uranus_set_azimuth,284.769612,degrees from north
+rise_minus_east_axis,-25.780309,degrees
+set_minus_west_axis,3.750512,degrees
+culmination_apparent_altitude,86.059817,degrees
+opposition_apparent_altitude,46.351177,degrees
+dschubba_angular_separation,55.506584,degrees
+moon_illuminated_fraction,0.239823,fraction
+threshold_apparent_altitude,12.543363,degrees
+baseline_5_6_threshold_apparent_altitude,15.936195,degrees
+dark_threshold_start,-000971-02-14T01:22:47.222 UT1,model UT1
+dark_threshold_end,-000971-02-14T11:22:53.320 UT1,model UT1
+dark_threshold_duration,10.001694,hours
+extincted_magnitude_opposition,5.715960,V magnitude
+extincted_magnitude_culmination,5.621343,V magnitude
