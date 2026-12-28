@@ -43,6 +43,29 @@ The result shifts approximately 1.12 degrees from 1050 to 850 BCE and 1.95
 degrees across 1050–700 BCE. This is a gradual precession-driven sky change,
 not evidence that the ancient observers necessarily recorded or used it.
 
+## 84-year Dschubba displacement comparison
+
+The annual -0.57 degree series gives approximately:
+
+| BCE year | Modeled rising azimuth |
+|---:|---:|
+| 920 BCE | 100.548954 deg |
+| 836 BCE | 101.018716 deg |
+
+The two samples are 84 years apart and differ by 0.469762 degrees.
+Linear interpolation of the annual series gives crossing estimates of:
+
+| Bearing | Estimated crossing |
+|---:|---:|
+| 100.5507 deg | 919.720 BCE |
+| 101.0191 deg | 835.922 BCE |
+
+The crossing interval is 83.798 years, 0.222 years shorter than the
+approximate 84.02-year Uranus sidereal period. This is a numerical
+correspondence with a fixed candidate altitude and fixed bearings; it is
+retrospective and does not establish a second architectural purpose or
+dating.
+
 ## 2026 comparison
 
 - -0.57 deg: azimuth 113.7081226 deg, residual 12.6891226 deg
