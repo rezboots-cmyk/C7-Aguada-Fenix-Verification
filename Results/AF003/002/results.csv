@@ -5,3 +5,8 @@ Dschubba residual grid at +0.00 deg,179 within 0.5 deg,351 ancient samples,179,0
 Dschubba residual grid at +0.50 deg,180 within 0.5 deg,351 ancient samples,180,0,annual.csv,PASS
 Dschubba residual grid at +1.00 deg,178 within 0.5 deg,351 ancient samples,178,0,annual.csv,PASS
 Dschubba residual grid at +2.00 deg,152 within 0.5 deg,351 ancient samples,152,0,annual.csv,PASS
+Amendment 003 crossing interval at -0.57 deg,83.798495 years,linear interpolation of annual.csv,84.02-year reference,0.221505,annual.csv,CONDITIONAL
+Amendment 003 crossing interval at +0 deg,84.402392 years,linear interpolation of annual.csv,84.02-year reference,-0.382392,annual.csv,CONDITIONAL
+Amendment 003 crossing interval at +0.5 deg,83.381339 years,linear interpolation of annual.csv,84.02-year reference,0.638661,annual.csv,CONDITIONAL
+Amendment 003 crossing interval at +1 deg,83.243760 years,linear interpolation of annual.csv,84.02-year reference,0.776240,annual.csv,CONDITIONAL
+Amendment 003 crossing interval at +2 deg,Unresolved,linear interpolation of annual.csv,84.02-year reference,,annual.csv,UNRESOLVED

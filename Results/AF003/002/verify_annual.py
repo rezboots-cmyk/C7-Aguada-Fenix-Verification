@@ -11,6 +11,94 @@ OUT_CSV = HERE / "results.csv"
 OUT_REPORT = HERE / "report.md"
 
 
+def interpolate_bce_crossing(samples: list[dict], target: float) -> float | None:
+    previous = None
+    for row in sorted(samples, key=lambda item: item["year"]):
+        astronomical_year = row["year"]
+        residual = row["azimuth"] - target
+        if previous is not None:
+            previous_year, previous_residual = previous
+            if previous_residual * residual <= 0:
+                fraction = abs(previous_residual) / (
+                    abs(previous_residual) + abs(residual)
+                )
+                crossing_astronomical = previous_year + fraction * (
+                    astronomical_year - previous_year
+                )
+                return 1 - crossing_astronomical
+        previous = (astronomical_year, residual)
+    return None
+
+
+def amendment_003(rows: list[dict]) -> tuple[list[dict], list[str]]:
+    targets = (100.5507, 101.0191)
+    entries = []
+    report_lines = [
+        "",
+        "## Amendment 003: interval stability across altitude assumptions",
+        "",
+        "Repeating the linear crossing calculation across the existing altitude",
+        "scenarios gives:",
+        "",
+        "| Geometric altitude | 100.5507° crossing BCE | 101.0191° crossing BCE | Interval |",
+        "|---:|---:|---:|---:|",
+    ]
+    for altitude in (-0.57, 0.0, 0.5, 1.0, 2.0):
+        samples = [
+            row
+            for row in rows
+            if row["year"] <= -698 and row["altitude"] == altitude
+        ]
+        crossings = [
+            interpolate_bce_crossing(samples, target)
+            for target in targets
+        ]
+        if crossings[0] is None:
+            first_text = "Outside dataset"
+        else:
+            first_text = f"{crossings[0]:.3f}"
+        if crossings[1] is None:
+            second_text = "Outside dataset"
+        else:
+            second_text = f"{crossings[1]:.3f}"
+        if crossings[0] is None or crossings[1] is None:
+            interval_text = "Unresolved"
+            interval = None
+        else:
+            interval = crossings[0] - crossings[1]
+            interval_text = f"{interval:.3f} years"
+        entries.append(
+            {
+                "altitude": altitude,
+                "first": crossings[0],
+                "second": crossings[1],
+                "interval": interval,
+            }
+        )
+        report_lines.append(
+            f"| {altitude:+g}° | {first_text} | {second_text} | {interval_text} |"
+        )
+    report_lines.extend(
+        [
+            "",
+            "The formula is:",
+            "",
+            "```text",
+            "interval = crossings[0] - crossings[1]",
+            "uranus_residual = 84.02 - interval",
+            "```",
+            "",
+            "The crossing dates vary materially by altitude, while all resolved intervals",
+            "remain close to 84 years. The +2° row is unresolved because the 100.5507°",
+            "bearing does not cross within the 1050–700 BCE dataset. These are",
+            "retrospective sensitivity checks, not evidence of a Uranus-specific",
+            "architectural interval.",
+            "",
+        ]
+    )
+    return entries, report_lines
+
+
 def main() -> None:
     rows = []
     with SOURCE.open(newline="", encoding="utf-8") as stream:
@@ -158,6 +246,65 @@ def main() -> None:
     report_lines.extend(
         [
             "",
+            "## Construction-period Dschubba shift",
+            "",
+            "At geometric altitude -0.57°, the modeled rising azimuth changes during",
+            "1050–700 BCE:",
+            "",
+            "| Year | Modeled azimuth | Residual to 101.019 deg |",
+            "|---:|---:|---:|",
+        ]
+    )
+    for year in (-1049, -949, -849, -749, -699):
+        row = next(
+            item
+            for item in rows
+            if item["year"] == year and item["altitude"] == -0.57
+        )
+        report_lines.append(
+            f"| {1 - year} BCE | {row['azimuth']:.4f} deg | "
+            f"{row['residual']:.4f} deg |"
+        )
+
+    report_lines.extend(
+        [
+            "",
+            "The result shifts approximately 1.12 degrees from 1050 to 850 BCE",
+            "and 1.95 degrees across 1050–700 BCE.",
+            "",
+            "## 84-year Dschubba displacement comparison",
+            "",
+            "| BCE year | Modeled rising azimuth |",
+            "|---:|---:|",
+            "| 920 BCE | 100.548954 deg |",
+            "| 836 BCE | 101.018716 deg |",
+            "",
+            "The two samples are 84 years apart and differ by 0.469762 degrees.",
+            "",
+        ]
+    )
+
+    amendment_entries, amendment_lines = amendment_003(rows)
+    with OUT_CSV.open("a", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        for entry in amendment_entries:
+            interval = entry["interval"]
+            writer.writerow(
+                [
+                    f'Amendment 003 crossing interval at {entry["altitude"]:+g} deg',
+                    "Unresolved" if interval is None else f"{interval:.6f} years",
+                    "linear interpolation of annual.csv",
+                    "84.02-year reference",
+                    "" if interval is None else f"{84.02 - interval:.6f}",
+                    "annual.csv",
+                    "UNRESOLVED" if interval is None else "CONDITIONAL",
+                ]
+            )
+    report_lines.extend(amendment_lines)
+
+    report_lines.extend(
+        [
+            "",
             "## Control and verdict",
             "",
             "- The existing annual control reports Dschubba, HYG 78165, as the only crossing of 94 selected stars.",
@@ -166,7 +313,8 @@ def main() -> None:
             "- The 130-day Dresden arithmetic is exact; no independent rule maps it to a bearing or epoch.",
             "- Terrain, observer position, refraction, canopy, stellar extinction and construction phase remain unresolved.",
             "",
-            "No preliminary annual report or fitted result was used to generate this verification pass.",
+            "This report reused the existing annual.csv calculation and did not rerun the",
+            "astronomical propagation or add a second implementation.",
         ]
     )
 
