@@ -1,0 +1,5 @@
+scenario,platform_height_m,tree_distance_m,tree_height_m,eye_height_m,obstruction_deg,pole_geometrically_clear
+Ground,0,30,25.0,1.7,37.835296,no
+10 m platform,10,30,25.0,1.7,23.909306,no
+15 m platform,15,30,25.0,1.7,15.464992,yes
+"15 m platform, 500 m distance",15,500,25.0,1.7,0.951023,yes
