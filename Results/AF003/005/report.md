@@ -6,7 +6,7 @@ The sample selection, directions and dates are retrospective. This analysis does
 ## Archaeological scope
 
 The 2020 excavation paper describes sample TKA-20670 from beneath Floor 23 of the E Group plaza, dated 1385–1135 BCE. The authors tentatively discuss pre-plateau occupation **or natural soil**; the sample does not itself demonstrate a building, an observatory, continuous occupation or knowledge transmission. Other early deposits likewise need further investigation. The 2020 paper places main-plateau construction around 1000–800 BCE; the 2025 research discusses construction and renovation from about 1050–700 BCE and dates the earliest Floor 23 fill to 1020–935 BCE in its Bayesian analysis. These descriptions should not be collapsed into a claim that all work ended in 800 BCE.
-The 1400–700 BCE interval is an exploratory modeling window, not a dated period of observation. A 600-year interval divided by 84.02 years is about 7.14 Uranus sidereal orbits, not evidence that observers counted them. Uranus oppositions recur roughly every 369.66 days on average, not every 84 years.
+The 1400–700 BCE interval is an exploratory modeling window, not a dated period of observation. The 600 years from 1400 to 800 BCE correspond to about 7.14 Uranus sidereal orbits; the 700 years from 1400 to 700 BCE correspond to about 8.33. Neither count is evidence that observers counted them. Uranus oppositions recur roughly every 369.66 days on average, not every 84 years.
 
 ## Method
 

@@ -65,6 +65,8 @@ class NorthernSkyTest(unittest.TestCase):
             self.assertIn("or natural soil", report)
             self.assertIn("not archaeological proof", report)
             self.assertIn("369.66 days", report)
+            self.assertIn("600 years from 1400 to 800 BCE", report)
+            self.assertIn("700 years from 1400 to 700 BCE correspond to about 8.33", report)
             self.assertEqual(ET.parse(output / "pole_distances.svg").getroot().tag, "{http://www.w3.org/2000/svg}svg")
 
 
