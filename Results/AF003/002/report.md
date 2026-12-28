@@ -26,6 +26,23 @@ These are pixel-space values, not georeferenced site bearings.
 | +1.00 deg | 35/89/178 | -928 to -927 (-0.0037147 to 0.0012141 deg) | -927: 0.0012141 deg |
 | +2.00 deg | 36/89/152 | -987 to -986 (-0.0018638 to 0.0037228 deg) | -987: -0.0018638 deg |
 
+## Construction-period Dschubba shift
+
+At geometric altitude −0.57°, the modeled rising azimuth changes during the
+1050–700 BCE construction interval:
+
+| Year | Modeled azimuth | Residual to 101.019 deg |
+|---:|---:|---:|
+| 1050 BCE | 99.8191 deg | -1.1999 deg |
+| 950 BCE | 100.3843 deg | -0.6347 deg |
+| 850 BCE | 100.9382 deg | -0.0808 deg |
+| 750 BCE | 101.4933 deg | +0.4743 deg |
+| 700 BCE | 101.7652 deg | +0.7462 deg |
+
+The result shifts approximately 1.12 degrees from 1050 to 850 BCE and 1.95
+degrees across 1050–700 BCE. This is a gradual precession-driven sky change,
+not evidence that the ancient observers necessarily recorded or used it.
+
 ## 2026 comparison
 
 - -0.57 deg: azimuth 113.7081226 deg, residual 12.6891226 deg
