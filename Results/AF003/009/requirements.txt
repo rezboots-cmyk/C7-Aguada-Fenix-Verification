@@ -1,0 +1,4 @@
+astronomy-engine==2.1.19
+skyfield==1.55
+numpy==2.6.0
+naif-de440==2020.12.21.1

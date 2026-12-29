@@ -13,3 +13,11 @@ The central question is whether the orientations drawn on the published map corr
 ## Follow-up
 
 [Assignment 002 — Ancient sky and Dschubba](Assignments/002-AF003.md) is open. Record independent results before reading the [preliminary calculation report](AF003/annual-report.md).
+
+## Recent exploratory results
+
+- [AF003 007: Sky reconstruction to 4000 BCE](Results/AF003/007/report.md).
+- [AF003 008: Dresden Venus-table comparison](Results/AF003/008/report.md) and [physical activation check](Results/AF003/008/physical-activation-report.md).
+- [AF003 009: Independent 2025 Venus benchmark](Results/AF003/009/benchmark-2025-report.md).
+
+These are conditional model comparisons, not evidence that an ancient observatory or Uranus observation has been established.
